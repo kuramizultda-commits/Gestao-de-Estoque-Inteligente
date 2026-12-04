@@ -1,0 +1,13 @@
+project_id = "kuramizu-gestao-estoque"
+
+[auth]
+site_url = "http://localhost:3000"
+additional_redirect_urls = ["http://localhost:3000/redefinir-senha"]
+# Não existe cadastro aberto: usuários entram por convite.
+enable_signup = false
+minimum_password_length = 8
+
+# Obrigatório para as contas de suporte (aal2).
+[auth.mfa.totp]
+enroll_enabled = true
+verify_enabled = true
