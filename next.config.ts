@@ -12,6 +12,14 @@ const nextConfig: NextConfig = {
         ],
       },
       {
+        // O navegador precisa buscar a versão nova do service worker a cada visita.
+        source: "/sw.js",
+        headers: [
+          { key: "Cache-Control", value: "no-cache, no-store, must-revalidate" },
+          { key: "Content-Type", value: "application/javascript; charset=utf-8" },
+        ],
+      },
+      {
         // O token do fornecedor está na URL: não vazar por Referer nem indexar.
         source: "/cotacao/:token",
         headers: [

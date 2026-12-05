@@ -94,11 +94,13 @@ Os links de "esqueci a senha" e de convite voltam para o sistema. Eles precisam 
 1. **Authentication → URL Configuration**.
 2. **Site URL:** o endereço principal do sistema.
    - Produção: `https://app.seudominio.com.br` (quando tiver o domínio).
-   - Enquanto não tiver domínio, use o endereço da Vercel: `https://sl-system-kuramizu.vercel.app`.
+   - Enquanto não tiver domínio, use o endereço da Vercel: `https://zaikosystem.vercel.app`
+     no projeto de produção e `https://zaikosystem-teste.vercel.app` no de desenvolvimento.
 3. **Redirect URLs:** o link de "esqueci a senha" volta para `/auth/callback`. Adicione, uma por
    linha:
    - `http://localhost:3000/auth/callback`
-   - `https://sl-system-kuramizu.vercel.app/auth/callback`
+   - `https://zaikosystem.vercel.app/auth/callback` (produção)
+   - `https://zaikosystem-teste.vercel.app/auth/callback` (testes; só no projeto de desenvolvimento)
    - `https://*-kura-mizu.vercel.app/auth/callback` (prévias da Vercel; só no projeto de desenvolvimento)
    - `https://app.seudominio.com.br/auth/callback` (quando existir)
 
@@ -118,7 +120,7 @@ Sem isso, o Supabase envia e-mails pelo servidor padrão dele, que tem limite ba
    - **Password:** a chave de API do Resend
    - **Sender email:** um endereço do domínio verificado no Resend, por exemplo
      `nao-responda@seudominio.com.br`
-   - **Sender name:** `SL System`
+   - **Sender name:** `Zaiko System`
 3. Salve.
 
 ### 2.6 Resend: o que você precisa fazer lá
@@ -285,9 +287,17 @@ o gestor do cliente na tela **Usuários**. O suporte nunca aprova pedidos.
 
 ## 7. Ligar o sistema na Vercel
 
-O projeto na Vercel se chama **`sl-system`** e responde em `https://sl-system-kuramizu.vercel.app`
-(o nome `sl-system.vercel.app` já pertence a outra conta da Vercel). As variáveis ficam em
-**Settings → Environment Variables**:
+O projeto na Vercel se chama **`zaiko-system`** e responde em dois endereços:
+
+| Endereço | Para quem | Publica | Banco |
+|---|---|---|---|
+| `https://zaikosystem.vercel.app` | Clientes | Deploy de produção | `kuramizu-prod` |
+| `https://zaikosystem-teste.vercel.app` | Testes e desenvolvimento | Branch `VScode-Claude` | `kuramizu-dev` |
+
+Os endereços antigos (`estoquegestor-kuramizu`, `estoquegestor-kuramizu-teste`,
+`sl-system-kuramizu`, `sl-system-demo`, `kuramizu-gestao-estoque`) continuam ligados.
+
+As variáveis ficam em **Settings → Environment Variables**:
 
 | Nome | Production (`kuramizu-prod`) | Preview (`kuramizu-dev`) |
 |---|---|---|
@@ -295,16 +305,15 @@ O projeto na Vercel se chama **`sl-system`** e responde em `https://sl-system-ku
 | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | configurada | configurada |
 | `SUPABASE_SECRET_KEY` (Sensitive) | configurada | configurada |
 | `RESEND_API_KEY` (Sensitive) | configurada | configurada |
-| `EMAIL_REMETENTE` | **falta**: `SL System <nao-responda@seudominio.com.br>`, com domínio verificado no Resend | **falta** |
-| `NEXT_PUBLIC_APP_URL` | `https://sl-system-kuramizu.vercel.app` | não precisa: o sistema usa o endereço da própria prévia |
+| `EMAIL_REMETENTE` | **falta**: `Zaiko System <nao-responda@seudominio.com.br>`, com domínio verificado no Resend | **falta** |
+| `NEXT_PUBLIC_APP_URL` | `https://zaikosystem.vercel.app` | não precisa: o sistema usa o endereço da própria prévia |
 
 Sem `EMAIL_REMETENTE`, o botão "Enviar por e-mail" da cotação avisa que o e-mail não está
 configurado; link e WhatsApp continuam funcionando.
 
-As funções do servidor rodam em São Paulo (`gru1`), perto do banco. O endereço antigo
-`kuramizu-gestao-estoque.vercel.app` continua ligado ao projeto e mostra o mesmo sistema.
+As funções do servidor rodam em São Paulo (`gru1`), perto do banco.
 
-**Publicação automática:** conecte o repositório em **Settings → Git** do projeto `sl-system`.
+**Publicação automática:** conecte o repositório em **Settings → Git** do projeto `zaiko-system`.
 Depois disso, cada push numa branch gera uma prévia e cada merge na `main` publica em produção.
 
 **Marque a variável `SUPABASE_SECRET_KEY` como *Sensitive*** (opção que aparece ao criar), para que
@@ -313,12 +322,12 @@ ela não possa ser lida depois no painel.
 3. Depois de salvar, faça um **novo deploy** (Deployments → ⋯ → Redeploy). Variáveis só valem
    para deploys criados depois delas.
 
-**Como saber que deu certo:** abrir o endereço da Vercel mostra a tela de login do SL System, e a
+**Como saber que deu certo:** abrir o endereço da Vercel mostra a tela de login do Zaiko System, e a
 página `/financeiro` redireciona para `/login` em vez de mostrar erro.
 
 > **Preview e produção:** as prévias (cada branch ou pull request) usam o projeto
-> **desenvolvimento**, com a padaria de demonstração. As prévias pedem login na Vercel para abrir;
-> para mostrar a um cliente, use a produção ou gere um link de compartilhamento na Vercel.
+> **desenvolvimento**, com a padaria de demonstração. As prévias abrem sem login na Vercel; o
+> endereço fixo para testes é `https://zaikosystem-teste.vercel.app`.
 
 ---
 

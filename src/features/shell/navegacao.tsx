@@ -27,7 +27,7 @@ import { sair } from "@/features/auth/acoes";
 import { cn } from "@/lib/utils";
 
 type Perfil = "gestor" | "equipe";
-type Contagens = { alertas: number; solicitacoes: number; pedidos: number };
+type Contagens = { alertas: number; solicitacoes: number; pedidos: number; cotacoes: number };
 
 type Item = {
   href: string;
@@ -45,7 +45,7 @@ const itens: Item[] = [
   { href: "/estoque/movimentar", rotulo: "Movimentar", icone: ArrowLeftRight, perfis: ["gestor", "equipe"], grupo: 1 },
   { href: "/alertas", rotulo: "Alertas", icone: BellRing, perfis: ["gestor", "equipe"], contagem: "alertas", grupo: 1 },
   { href: "/solicitacoes", rotulo: "Solicitações", icone: ClipboardList, perfis: ["gestor", "equipe"], contagem: "solicitacoes", grupo: 1 },
-  { href: "/cotacoes", rotulo: "Cotações", icone: Handshake, perfis: ["gestor"], grupo: 2 },
+  { href: "/cotacoes", rotulo: "Cotações", icone: Handshake, perfis: ["gestor"], contagem: "cotacoes", grupo: 2 },
   { href: "/pedidos", rotulo: "Pedidos", icone: ShoppingCart, perfis: ["gestor"], contagem: "pedidos", grupo: 2 },
   { href: "/produtos", rotulo: "Produtos", icone: Package, perfis: ["gestor"], grupo: 3 },
   { href: "/fornecedores", rotulo: "Fornecedores", icone: ReceiptText, perfis: ["gestor"], grupo: 3 },
@@ -202,7 +202,7 @@ export function BarraInferior({
   const principais = ["/", "/estoque", "/alertas"];
   const mais = filtrar(perfil, ehDemo).filter((i) => !principais.includes(i.href) && i.href !== "/estoque/movimentar");
   const maisAtivo = mais.some((i) => ativo(caminho, i.href));
-  const contagemMais = perfil === "gestor" ? contagens.pedidos + contagens.solicitacoes : contagens.solicitacoes;
+  const contagemMais = perfil === "gestor" ? contagens.pedidos + contagens.solicitacoes + contagens.cotacoes : contagens.solicitacoes;
 
   return (
     <>

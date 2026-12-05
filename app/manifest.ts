@@ -3,9 +3,10 @@ import type { MetadataRoute } from "next";
 // RF04: instalável na tela inicial.
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "SL System",
-    short_name: "SL System",
-    description: "Estoque e compras. SL System by KuraMizu.",
+    name: "Zaiko System",
+    short_name: "Zaiko System",
+    description: "Controle de estoque e compras. Zaiko System by KuraMizu.",
+    id: "/",
     lang: "pt-BR",
     start_url: "/",
     display: "standalone",

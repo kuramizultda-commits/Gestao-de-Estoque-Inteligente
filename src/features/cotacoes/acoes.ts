@@ -105,15 +105,21 @@ export async function criarCotacao(
   return { ok: true, mensagem: "Cotação criada. Envie os links aos fornecedores.", dados: { cotacaoId, links } };
 }
 
+const canais = ["link", "email", "whatsapp"] as const;
+
+/** Guarda quando e por qual canal o link saiu: o pedido volta ao fornecedor pelo mesmo caminho. */
 export async function marcarEnviado(_: Resultado<unknown>, dados: FormData): Promise<Resultado<unknown>> {
   const ctx = await exigirGestor();
   const id = String(dados.get("cotacao_fornecedor") ?? "");
-  const { error } = await ctx.supabase
-    .from("cotacao_fornecedor")
-    .update({ enviado_em: new Date().toISOString() })
-    .eq("id", id)
-    .is("enviado_em", null);
+  const canal = canais.find((c) => c === dados.get("canal"));
+  const agora = new Date().toISOString();
+  const { error } = await ctx.supabase.from("cotacao_fornecedor").update({ enviado_em: agora }).eq("id", id).is("enviado_em", null);
   if (error) return falha(traduzirErro(error));
+  // Copiar o link não apaga um envio por WhatsApp ou e-mail já registrado.
+  if (canal && canal !== "link") {
+    const { error: e2 } = await ctx.supabase.from("cotacao_fornecedor").update({ canal }).eq("id", id);
+    if (e2) return falha(traduzirErro(e2));
+  }
   revalidatePath("/cotacoes", "layout");
   return { ok: true };
 }
@@ -140,6 +146,7 @@ export async function enviarEmailCotacao(_: Resultado<unknown>, dados: FormData)
   if (!envio.ok) return falha(envio.erro ?? "E-mail não enviado.");
 
   await ctx.supabase.from("cotacao_fornecedor").update({ enviado_em: new Date().toISOString() }).eq("id", id).is("enviado_em", null);
+  await ctx.supabase.from("cotacao_fornecedor").update({ canal: "email" }).eq("id", id);
   revalidatePath("/cotacoes", "layout");
   return { ok: true, mensagem: `E-mail enviado para ${cf.fornecedor.nome}.` };
 }

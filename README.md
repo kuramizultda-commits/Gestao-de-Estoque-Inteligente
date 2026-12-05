@@ -1,4 +1,4 @@
-# SL System by KuraMizu
+# Zaiko System by KuraMizu
 
 Gestão de estoque e compras para padarias, restaurantes e cafeterias. Roda no navegador e pode ser
 instalado na tela inicial (PWA). A equipe lança entradas, saídas e contagens pelo celular; o
@@ -19,7 +19,8 @@ aprova e acompanha o gasto.
 
 - Next.js 16 (App Router, Server Actions), React 19, TypeScript, Tailwind CSS 4
 - Supabase (PostgreSQL, Auth, RLS); as regras de saldo, aprovação e histórico ficam no banco
-- Vercel para publicação (projeto `sl-system`)
+- Vercel para publicação (projeto `zaiko-system`): clientes em
+  `https://zaikosystem.vercel.app`, testes em `https://zaikosystem-teste.vercel.app`
 - E-mail transacional com Resend
 - WhatsApp via link wa.me na fase 1; API oficial na fase 2
 

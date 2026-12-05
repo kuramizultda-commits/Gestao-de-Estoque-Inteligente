@@ -41,7 +41,7 @@ export default function LayoutAuth({ children }: { children: React.ReactNode }) 
             })}
           </ul>
         </div>
-        <p className="mt-8 hidden text-sm text-flow-100/50 lg:block">SL System by KuraMizu</p>
+        <p className="mt-8 hidden text-sm text-flow-100/50 lg:block">Zaiko System by KuraMizu</p>
       </aside>
       <main className="flex items-start justify-center px-5 py-10 sm:px-8 lg:items-center lg:py-12">
         <div className="w-full max-w-sm">{children}</div>

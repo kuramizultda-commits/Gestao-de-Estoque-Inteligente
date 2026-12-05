@@ -35,8 +35,10 @@ beforeAll(async () => {
       ('${GESTOR_DEMO}', '${DEMO}', 'Gestor demo', 'gestor'), ('${EQUIPE_DEMO}', '${DEMO}', 'Equipe demo', 'equipe');
     insert into public.produto (id, estabelecimento_id, nome, unidade, estoque_minimo) values
       ('${FARINHA}', '${LOJA}', 'Farinha', 'kg', 10);
-    insert into public.fornecedor (id, estabelecimento_id, nome) values
-      ('${MOINHO}', '${LOJA}', 'Moinho'), ('${ATACADO}', '${LOJA}', 'Atacado');
+    insert into public.fornecedor (id, estabelecimento_id, nome, whatsapp) values
+      ('${MOINHO}', '${LOJA}', 'Moinho', '11900000001'), ('${ATACADO}', '${LOJA}', 'Atacado', '11900000002');
+    insert into public.produto_fornecedor (estabelecimento_id, produto_id, fornecedor_id) values
+      ('${LOJA}', '${FARINHA}', '${MOINHO}'), ('${LOJA}', '${FARINHA}', '${ATACADO}');
   `);
   await como(db, GESTOR, `insert into public.cotacao (id, estabelecimento_id) values ('${COTACAO}', '${LOJA}')`);
   await como(db, GESTOR, `update public.cotacao set status = 'enviada' where id = '${COTACAO}'`);

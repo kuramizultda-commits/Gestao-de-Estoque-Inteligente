@@ -54,6 +54,7 @@ export default async function PaginaCotacoes() {
                       <span className="flex flex-wrap items-center gap-2">
                         <span className="font-semibold text-deep-950">Cotação de {formatarData(c.criado_em)}</span>
                         <Selo tom={st.tom}>{st.rotulo}</Selo>
+                        {c.status === "enviada" && respondidas > 0 && <Selo tom="alerta">Gerar pedido</Selo>}
                       </span>
                       <span className="mt-0.5 block truncate text-sm text-mist-600">
                         {nomes.slice(0, 4).join(", ")}

@@ -546,11 +546,15 @@ export type Database = {
           cotacao_id: string | null;
           criado_em: string;
           criado_por: string;
+          enviado_fornecedor_canal: Database["public"]["Enums"]["canal_contato"] | null;
+          enviado_fornecedor_em: string | null;
+          enviado_fornecedor_por: string | null;
           estabelecimento_id: string;
           fornecedor_id: string;
           frete: number;
           id: string;
           recebido_em: string | null;
+          recebido_por: string | null;
           status: Database["public"]["Enums"]["status_pedido"];
         };
         ComputedFields: never;
@@ -558,22 +562,30 @@ export type Database = {
           cotacao_id?: string | null;
           criado_em?: string;
           criado_por?: string;
+          enviado_fornecedor_canal?: Database["public"]["Enums"]["canal_contato"] | null;
+          enviado_fornecedor_em?: string | null;
+          enviado_fornecedor_por?: string | null;
           estabelecimento_id: string;
           fornecedor_id: string;
           frete?: number;
           id?: string;
           recebido_em?: string | null;
+          recebido_por?: string | null;
           status?: Database["public"]["Enums"]["status_pedido"];
         };
         Update: {
           cotacao_id?: string | null;
           criado_em?: string;
           criado_por?: string;
+          enviado_fornecedor_canal?: Database["public"]["Enums"]["canal_contato"] | null;
+          enviado_fornecedor_em?: string | null;
+          enviado_fornecedor_por?: string | null;
           estabelecimento_id?: string;
           fornecedor_id?: string;
           frete?: number;
           id?: string;
           recebido_em?: string | null;
+          recebido_por?: string | null;
           status?: Database["public"]["Enums"]["status_pedido"];
         };
         Relationships: [
@@ -689,6 +701,7 @@ export type Database = {
           estoque_atual: number;
           estoque_minimo: number;
           id: string;
+          local: string | null;
           nome: string;
           unidade: string;
         };
@@ -701,6 +714,7 @@ export type Database = {
           estoque_atual?: number;
           estoque_minimo?: number;
           id?: string;
+          local?: string | null;
           nome: string;
           unidade: string;
         };
@@ -712,6 +726,7 @@ export type Database = {
           estoque_atual?: number;
           estoque_minimo?: number;
           id?: string;
+          local?: string | null;
           nome?: string;
           unidade?: string;
         };
@@ -1080,12 +1095,25 @@ export type Database = {
       };
       obter_cotacao_publica: { Args: { p_token_hash: string }; Returns: Json };
       receber_pedido: { Args: { p_pedido_id: string }; Returns: undefined };
+      registrar_envio_pedido: {
+        Args: { p_canal: Database["public"]["Enums"]["canal_contato"]; p_pedido_id: string };
+        Returns: string;
+      };
       registrar_contagem: {
         Args: { p_motivo?: string; p_produto_id: string; p_quantidade_contada: number };
         Returns: string;
       };
       renovar_link_cotacao: {
         Args: { p_cotacao_fornecedor_id: string; p_token_hash: string };
+        Returns: string;
+      };
+      salvar_fornecedor: {
+        Args: {
+          p_dados: Json;
+          p_estabelecimento_id: string;
+          p_id: string | null;
+          p_produtos: string[];
+        };
         Returns: string;
       };
       responder_cotacao_publica: {

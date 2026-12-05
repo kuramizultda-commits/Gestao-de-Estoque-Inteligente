@@ -28,7 +28,7 @@ export function SegundoFator() {
       const verificado = data?.totp.find((f) => f.status === "verified");
       if (verificado) return setEtapa({ tipo: "verificar", fatorId: verificado.id });
       for (const f of data?.all ?? []) if (f.status !== "verified") await supabase.auth.mfa.unenroll({ factorId: f.id });
-      const { data: novo, error } = await supabase.auth.mfa.enroll({ factorType: "totp", friendlyName: "SL System suporte" });
+      const { data: novo, error } = await supabase.auth.mfa.enroll({ factorType: "totp", friendlyName: "Zaiko System suporte" });
       if (error || !novo) return setErro("Não foi possível iniciar o cadastro do segundo fator.");
       setEtapa({ tipo: "cadastrar", fatorId: novo.id, qr: novo.totp.qr_code, segredo: novo.totp.secret });
     })();

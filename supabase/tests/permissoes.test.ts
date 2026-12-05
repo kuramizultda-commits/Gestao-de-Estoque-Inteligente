@@ -72,8 +72,10 @@ beforeAll(async () => {
       ('${FARINHA_B}', '${LOJA_B}', 'Farinha', 'kg', 5);
     insert into public.produto_custo (produto_id, estabelecimento_id, custo_unitario) values
       ('${FARINHA_A}', '${LOJA_A}', 4.50);
-    insert into public.fornecedor (id, estabelecimento_id, nome) values
-      ('${FORNECEDOR_A}', '${LOJA_A}', 'Moinho');
+    insert into public.fornecedor (id, estabelecimento_id, nome, email) values
+      ('${FORNECEDOR_A}', '${LOJA_A}', 'Moinho', 'vendas@moinho.example.com');
+    insert into public.produto_fornecedor (estabelecimento_id, produto_id, fornecedor_id) values
+      ('${LOJA_A}', '${FARINHA_A}', '${FORNECEDOR_A}');
     insert into public.preco_pago
       (estabelecimento_id, produto_id, fornecedor_id, quantidade, preco_unitario) values
       ('${LOJA_A}', '${FARINHA_A}', '${FORNECEDOR_A}', 12, 4.50);

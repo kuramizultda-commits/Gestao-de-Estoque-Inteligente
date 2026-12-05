@@ -29,11 +29,12 @@ export function LinhaLink({ link }: { link: LinkFornecedor }) {
   const [enviado, setEnviado] = useState(false);
   const [, iniciar] = useTransition();
 
-  function registrarEnvio() {
+  function registrarEnvio(canal: "link" | "whatsapp") {
     setEnviado(true);
     iniciar(async () => {
       const dados = new FormData();
       dados.set("cotacao_fornecedor", link.cotacaoFornecedorId);
+      dados.set("canal", canal);
       await marcarEnviado({ ok: true }, dados);
     });
   }
@@ -43,7 +44,7 @@ export function LinhaLink({ link }: { link: LinkFornecedor }) {
       await navigator.clipboard.writeText(link.url);
       setCopiado(true);
       toast.success(`Link de ${link.fornecedor} copiado.`);
-      registrarEnvio();
+      registrarEnvio("link");
       setTimeout(() => setCopiado(false), 2000);
     } catch {
       toast.error("Não foi possível copiar. Selecione o link e copie manualmente.");
@@ -74,7 +75,7 @@ export function LinhaLink({ link }: { link: LinkFornecedor }) {
             href={link.whatsapp}
             target="_blank"
             rel="noopener noreferrer"
-            onClick={registrarEnvio}
+            onClick={() => registrarEnvio("whatsapp")}
             className={estiloBotao({ tamanho: "pequeno", variante: link.canal === "whatsapp" ? "principal" : "secundario" })}
           >
             <MessageCircle aria-hidden />
