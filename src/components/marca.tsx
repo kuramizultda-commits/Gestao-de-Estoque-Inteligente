@@ -2,10 +2,10 @@ import { useId } from "react";
 import { cn } from "@/lib/utils";
 
 /**
- * Marca provisória do SL System: uma gota (Mizu) com o nível do reservatório (Kura)
+ * Marca provisória do EstoqueGestor: uma gota (Mizu) com o nível do reservatório (Kura)
  * e a linha do mínimo. Substituir quando o logo definitivo existir.
  */
-export function SimboloSL({ className, titulo }: { className?: string; titulo?: string }) {
+export function SimboloMarca({ className, titulo }: { className?: string; titulo?: string }) {
   const id = useId().replace(/:/g, "");
   return (
     <svg
@@ -48,7 +48,7 @@ export function Marca({
 }) {
   return (
     <span className={cn("inline-flex items-center gap-2.5", className)}>
-      <SimboloSL titulo="SL System" />
+      <SimboloMarca titulo="EstoqueGestor" />
       <span className="flex flex-col leading-none">
         <span
           className={cn(
@@ -56,7 +56,7 @@ export function Marca({
             tom === "claro" ? "text-white" : "text-deep-950",
           )}
         >
-          SL System
+          EstoqueGestor
         </span>
         {!compacta && (
           <span className={cn("mt-1 text-[0.7rem]", tom === "claro" ? "text-flow-200/70" : "text-mist-500")}>

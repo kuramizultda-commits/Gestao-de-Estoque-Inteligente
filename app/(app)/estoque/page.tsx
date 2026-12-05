@@ -16,9 +16,9 @@ export const metadata: Metadata = { title: "Estoque" };
 export default async function PaginaEstoque({
   searchParams,
 }: {
-  searchParams: Promise<{ q?: string; categoria?: string; filtro?: string }>;
+  searchParams: Promise<{ q?: string; categoria?: string; local?: string; filtro?: string }>;
 }) {
-  const { q = "", categoria = "", filtro = "" } = await searchParams;
+  const { q = "", categoria = "", local = "", filtro = "" } = await searchParams;
   const ctx = await exigirContexto();
   const gestor = ctx.perfil === "gestor";
   const [produtos, categorias] = await Promise.all([
@@ -27,17 +27,21 @@ export default async function PaginaEstoque({
   ]);
 
   const termo = q.trim().toLocaleLowerCase("pt-BR");
+  const locais = [...new Set(produtos.map((p) => p.local).filter((l): l is string => Boolean(l)))].sort((a, b) =>
+    a.localeCompare(b, "pt-BR"),
+  );
   const filtrados = produtos.filter(
     (p) =>
       (!termo || p.nome.toLocaleLowerCase("pt-BR").includes(termo)) &&
       (!categoria || p.categoriaId === categoria) &&
+      (!local || p.local === local) &&
       (filtro !== "alerta" || p.atual <= p.minimo),
   );
   const emAlerta = produtos.filter((p) => p.atual <= p.minimo).length;
   const valorTotal = produtos.reduce((s, p) => s + (p.custo ?? 0) * p.atual, 0);
 
   const link = (extra: Record<string, string>) => {
-    const params = new URLSearchParams({ ...(q && { q }), ...(categoria && { categoria }), ...extra });
+    const params = new URLSearchParams({ ...(q && { q }), ...(categoria && { categoria }), ...(local && { local }), ...extra });
     for (const [k, v] of [...params]) if (!v) params.delete(k);
     const s = params.toString();
     return s ? `/estoque?${s}` : "/estoque";
@@ -60,7 +64,7 @@ export default async function PaginaEstoque({
         }
       />
 
-      <form className="mb-4 grid gap-2 sm:grid-cols-[minmax(0,1fr)_14rem]" role="search">
+      <form className={cn("mb-4 grid gap-2", locais.length ? "sm:grid-cols-[minmax(0,1fr)_14rem_12rem]" : "sm:grid-cols-[minmax(0,1fr)_14rem]")} role="search">
         <label className="relative block">
           <span className="sr-only">Buscar produto</span>
           <Search aria-hidden className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-mist-500" />
@@ -83,6 +87,19 @@ export default async function PaginaEstoque({
             Filtrar
           </button>
         </div>
+        {locais.length > 0 && (
+          <label>
+            <span className="sr-only">Local</span>
+            <SelectAuto name="local" defaultValue={local}>
+              <option value="">Todos os locais</option>
+              {locais.map((l) => (
+                <option key={l} value={l}>
+                  {l}
+                </option>
+              ))}
+            </SelectAuto>
+          </label>
+        )}
       </form>
 
       <div className="mb-4 flex gap-2" role="group" aria-label="Situação">

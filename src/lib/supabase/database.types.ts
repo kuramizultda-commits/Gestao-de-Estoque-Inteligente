@@ -689,6 +689,7 @@ export type Database = {
           estoque_atual: number;
           estoque_minimo: number;
           id: string;
+          local: string | null;
           nome: string;
           unidade: string;
         };
@@ -701,6 +702,7 @@ export type Database = {
           estoque_atual?: number;
           estoque_minimo?: number;
           id?: string;
+          local?: string | null;
           nome: string;
           unidade: string;
         };
@@ -712,6 +714,7 @@ export type Database = {
           estoque_atual?: number;
           estoque_minimo?: number;
           id?: string;
+          local?: string | null;
           nome?: string;
           unidade?: string;
         };
@@ -1086,6 +1089,15 @@ export type Database = {
       };
       renovar_link_cotacao: {
         Args: { p_cotacao_fornecedor_id: string; p_token_hash: string };
+        Returns: string;
+      };
+      salvar_fornecedor: {
+        Args: {
+          p_dados: Json;
+          p_estabelecimento_id: string;
+          p_id: string | null;
+          p_produtos: string[];
+        };
         Returns: string;
       };
       responder_cotacao_publica: {

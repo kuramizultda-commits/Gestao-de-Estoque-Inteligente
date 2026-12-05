@@ -1,6 +1,6 @@
 import { LifeBuoy } from "lucide-react";
 import Link from "next/link";
-import { SimboloSL } from "@/components/marca";
+import { SimboloMarca } from "@/components/marca";
 import { Selo } from "@/components/ui/selo";
 import { BarraInferior, BarraLateral } from "@/features/shell/navegacao";
 import { encerrarSessaoSuporte } from "@/features/suporte/acoes";
@@ -67,7 +67,7 @@ export default async function LayoutApp({ children }: { children: React.ReactNod
         )}
         <header className="sticky top-0 z-20 flex h-14 items-center gap-3 bg-deep-950 px-4 text-white lg:hidden">
           <Link href="/" aria-label="Início" className="rounded-lg">
-            <SimboloSL className="size-7" />
+            <SimboloMarca className="size-7" />
           </Link>
           <p className="min-w-0 flex-1 truncate text-[0.95rem] font-semibold">{ctx.estabelecimento.nome}</p>
           {ctx.estabelecimento.ehDemo && <Selo tom="escuro">Demonstração</Selo>}

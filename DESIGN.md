@@ -1,4 +1,4 @@
-# DESIGN.md: SL System
+# DESIGN.md: EstoqueGestor
 
 Sistema visual da primeira versão. Fonte de verdade dos valores: `app/globals.css` (`@theme`).
 Contexto de produto: [PRODUCT.md](PRODUCT.md).
@@ -57,7 +57,8 @@ gota com nível de água e a linha do mínimo em branco.
 | `Selo` | `src/components/ui/selo.tsx` | Tons: neutro, info, alerta, sucesso, erro, escuro |
 | `CabecalhoPagina`, `Painel`, `Dado`, `EstadoVazio` | `src/components/pagina.tsx` | Estrutura de todas as telas |
 | `FormularioAcao`, `BotaoEnviar` | `src/components/formulario.tsx` | Erro dentro do formulário, sucesso em aviso (sonner); não apaga o que foi digitado quando dá erro |
-| `Marca`, `SimboloSL` | `src/components/marca.tsx` | Logo provisório |
+| `SeletorComBusca` | `src/components/seletor-com-busca.tsx` | Lista de caixas de marcar com busca (ignora acentos), filtro por grupo, "só marcados" e marcar/desmarcar visíveis; os itens escondidos continuam no formulário |
+| `Marca`, `SimboloMarca` | `src/components/marca.tsx` | Logo provisório |
 
 ## Dados e gráficos
 

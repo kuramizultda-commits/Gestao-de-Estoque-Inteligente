@@ -33,7 +33,7 @@ export async function criarUsuario(_: Resultado<unknown>, dados: FormData): Prom
     user_metadata: { nome: lido.data.nome },
   });
   if (error || !data.user) {
-    return falha(/already|registered|exists/i.test(error?.message ?? "") ? "Este e-mail já tem acesso ao SL System." : traduzirErro(error));
+    return falha(/already|registered|exists/i.test(error?.message ?? "") ? "Este e-mail já tem acesso ao EstoqueGestor." : traduzirErro(error));
   }
 
   const { error: erroUsuario } = await admin.from("usuario").insert({

@@ -33,7 +33,9 @@ export function LinhaProduto({
         <div className="mt-1.5 flex items-center justify-between gap-3 text-sm text-mist-600">
           <span className="flex min-w-0 items-center gap-2">
             <SituacaoTexto atual={produto.atual} minimo={produto.minimo} />
-            {produto.categoria && <span className="truncate">{produto.categoria}</span>}
+            {(produto.categoria || produto.local) && (
+              <span className="truncate">{[produto.categoria, produto.local].filter(Boolean).join(" · ")}</span>
+            )}
           </span>
           <span className="numeros shrink-0">
             mín. {formatarQuantidade(produto.minimo, produto.unidade)}

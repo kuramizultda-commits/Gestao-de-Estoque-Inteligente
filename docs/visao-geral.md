@@ -1,6 +1,6 @@
-# SL System: visão geral da primeira versão
+# EstoqueGestor: visão geral da primeira versão
 
-Situação em 4 de dezembro de 2026. Este documento mostra o que já existe, o que cada tela faz,
+Situação em 5 de dezembro de 2026. Este documento mostra o que já existe, o que cada tela faz,
 quais requisitos estão atendidos e o que falta. Use-o para decidir a ordem dos próximos ajustes.
 
 ## Em uma frase
@@ -15,8 +15,12 @@ feita para ser refinada a partir do uso.
 | Onde | Endereço | Banco |
 |---|---|---|
 | Na sua máquina | `npm run dev` → `http://localhost:3000` | `kuramizu-dev` |
-| Prévia na Vercel | `https://sl-system-git-vscode-claude-kura-mizu.vercel.app` (pede login na Vercel) | `kuramizu-dev` |
-| Produção | `https://sl-system-kuramizu.vercel.app` | `kuramizu-prod` (tabelas prontas, ainda sem usuários) |
+| Testes e desenvolvimento | `https://estoquegestor-kuramizu-teste.vercel.app` (branch `VScode-Claude`, aberto sem login na Vercel) | `kuramizu-dev` |
+| Clientes (produção) | `https://estoquegestor-kuramizu.vercel.app` | `kuramizu-prod` |
+
+A Vercel não aceita ponto dentro do nome de um endereço `.vercel.app`, por isso `estoquegestor.kuramizu`
+virou `estoquegestor-kuramizu`, e o de testes ganhou `-teste` no fim. Os endereços antigos
+(`sl-system-kuramizu`, `sl-system-demo` e `kuramizu-gestao-estoque`) continuam respondendo.
 
 A demonstração é a **Padaria Pão Dourado**, dentro do `kuramizu-dev`, com 13 produtos (4 em
 alerta), fornecedores, cotações e compras dos últimos meses.
@@ -30,7 +34,7 @@ As senhas estão no `.env.local` (`DEMO_GESTOR_SENHA` e `DEMO_EQUIPE_SENHA`), fo
 
 ## Identidade visual
 
-- **Nome:** SL System by KuraMizu. Logo provisório: uma gota com nível de água e a linha do mínimo
+- **Nome:** EstoqueGestor by KuraMizu. Logo provisório: uma gota com nível de água e a linha do mínimo
   (`src/components/marca.tsx`, `app/icon.svg`).
 - **Cores:** as do kuramizu.com. Azul-marinho profundo (`#0a102b`) na moldura, azul "flow"
   (`#3784ef`) nas ações e nos níveis, neutros quentes de fundo, âmbar só para "abaixo do mínimo".
@@ -47,13 +51,15 @@ As senhas estão no `.env.local` (`DEMO_GESTOR_SENHA` e `DEMO_EQUIPE_SENHA`), fo
 | Recuperar e redefinir senha | `/recuperar-senha`, `/redefinir-senha` | Todos | Link por e-mail e nova senha | RF20 |
 | Início (gestor) | `/` | Gestor | Valor em estoque, compras do mês, itens em alerta, pedidos a aprovar, solicitações da equipe e cotações em andamento | RF11, RF17 |
 | Início (equipe) | `/` | Equipe | Itens em alerta e atalhos de lançamento, sem valores em reais | RF11, RF22 |
-| Estoque | `/estoque` | Todos | Lista com nível de cada produto, busca e filtro por situação | RF11 |
+| Estoque | `/estoque` | Todos | Lista com nível de cada produto, busca, filtro por situação, categoria e local | RF11 |
 | Produto | `/estoque/[id]` | Todos | Nível, últimas movimentações e pedido de reposição | RF08, RF16 |
 | Movimentar | `/estoque/movimentar` | Todos | Saída, entrada ou contagem com botões grandes; mostra o nível depois do lançamento e avisa se vai ficar abaixo do mínimo | RF03, RF08 |
 | Alertas | `/alertas` | Todos | Produtos no mínimo ou abaixo, com quantidade sugerida e atalho para cotar | RF11, RF12 |
 | Solicitações | `/solicitacoes` | Todos | A equipe pede reposição; o gestor atende ou recusa | RF16 |
-| Produtos | `/produtos`, `/produtos/novo`, `/produtos/[id]` | Gestor | Cadastro com unidade, categoria, mínimo, custo e fornecedores | RF05, RF07 |
-| Fornecedores | `/fornecedores`, `/fornecedores/novo`, `/fornecedores/[id]` | Gestor | Contato, canal preferido, prazo e pedido mínimo | RF06 |
+| Produtos | `/produtos`, `/produtos/novo`, `/produtos/[id]` | Gestor | Cadastro com unidade, categoria, local (estoque, prateleira...), mínimo, custo e fornecedores. Busca por nome; filtros por categoria, local, faixa de custo e situação; ordenação por nome, custo, valor em estoque ou saldo | RF05, RF07 |
+| Categorias | `/produtos/categorias` | Gestor | Criar, renomear e excluir categorias; ver quantos produtos há em cada uma | RF05 |
+| Fornecedores | `/fornecedores`, `/fornecedores/novo`, `/fornecedores/[id]` | Gestor | Contato (e-mail ou WhatsApp, pelo menos um), canal preferido, prazo, pedido mínimo e produtos fornecidos, escolhidos com busca e filtro por categoria | RF06, RF07 |
+| Sem conexão | `/offline` | Todos | Aparece quando o app instalado abre sem internet | RF04 |
 | Cotações | `/cotacoes`, `/cotacoes/nova` | Gestor | Monta a cotação com os itens em alerta e gera um link por fornecedor (link, e-mail ou WhatsApp) | RF12, RF13 |
 | Comparativo | `/cotacoes/[id]` | Gestor | Preço por item, frete, prazo e pedido mínimo lado a lado; destaca o menor; gera os pedidos | RF15 |
 | Resposta do fornecedor | `/cotacao/[token]` | Fornecedor | Página pública, sem conta, feita para celular; o fornecedor só vê os próprios preços | RF14, RNF07 |
@@ -69,11 +75,10 @@ no notebook, numa barra lateral azul-marinho.
 
 ## Requisitos
 
-**Atendidos:** RF01, RF02, RF03, RF05 a RF25.
+**Atendidos:** RF01 a RF12 e RF14 a RF25.
 
 | ID | Situação | O que falta |
 |---|---|---|
-| RF04 (PWA) | Parcial | Instalável pelo manifesto, com ícone e cor; ainda sem funcionamento offline |
 | RF13 (envio) | Parcial | Link e WhatsApp funcionam. O e-mail depende de `EMAIL_REMETENTE` com domínio verificado no Resend |
 | RF26 (XML da NF-e) | Fase 2 | Não iniciado, como previsto |
 
@@ -83,10 +88,27 @@ outro (RNF07); interface em português, valores em reais e datas no formato bras
 backup diário (RNF08) depende do plano Pro do Supabase. O tempo de carga em 4G (RNF09) ainda não
 foi medido.
 
+## Regras de cadastro
+
+Estas regras valem no banco, não só na tela: nenhum caminho consegue contorná-las.
+
+- **Fornecedor precisa de contato:** e-mail ou WhatsApp, pelo menos um. O canal preferido precisa
+  ter o contato correspondente (canal e-mail exige e-mail; canal WhatsApp exige WhatsApp).
+- **Fornecedor ativo precisa de produto:** só fica ativo quem tem pelo menos 1 produto associado.
+  Tirar o último produto de um fornecedor ativo, pela tela do fornecedor ou pela do produto, é
+  bloqueado com uma mensagem que explica o que fazer.
+- **Unidade travada:** depois que o produto foi movimentado, cotado ou comprado, a unidade não muda
+  (o saldo e o histórico estão nela). A tela mostra a unidade com um cadeado.
+- **Local do produto:** texto livre com sugestões (Estoque, Prateleira, Câmara fria, Freezer,
+  Depósito) e os locais já usados no estabelecimento.
+
 ## O que foi verificado
 
-- 56 testes automáticos passando, 39 deles sobre as regras do banco (quem vê o quê, saldo,
-  aprovação, histórico imutável); verificação de tipos, análise do código e build de produção sem erros.
+- 69 testes automáticos passando, 51 deles sobre as regras do banco (quem vê o quê, saldo,
+  aprovação, histórico imutável, contato e produtos do fornecedor, unidade travada); verificação de
+  tipos, análise do código e build de produção sem erros.
+- Busca e filtros de produtos, seleção de produtos no fornecedor, regras de contato e a página sem
+  conexão testados num navegador real, no notebook e no celular.
 - Roteiro completo num navegador real, sem erros no console:
   - equipe no celular: não aparece nenhum valor em reais, o aviso de "vai ficar abaixo do mínimo"
     aparece antes de salvar, a saída é registrada e `/financeiro` volta para o início;
@@ -98,11 +120,10 @@ foi medido.
 
 Em ordem de prioridade.
 
-1. **Conectar o GitHub à Vercel** (Settings → Git do projeto `sl-system`) e fazer o merge do
-   PR #2 na `main`. Hoje a produção foi publicada à mão a partir da branch `VScode-Claude`.
-2. **Abrir a produção para uso.** O banco já está pronto; falta configurar a autenticação e os
-   endereços de retorno no `kuramizu-prod` ([guia](guia-supabase.md), seção 2), criar sua conta
-   de suporte (seção 6) e, por ela, o primeiro cliente.
+1. **Conectar o GitHub à Vercel** (Settings → Git do projeto `estoquegestor`) e fazer o merge do
+   PR #2 na `main`. Hoje a produção é publicada à mão a partir da branch `VScode-Claude`.
+2. **Atualizar os endereços de retorno no Supabase** para os endereços novos, nos dois projetos
+   ([guia](guia-supabase.md), seção 2).
 3. **E-mail.** Verificar o domínio no Resend e criar `EMAIL_REMETENTE` na Vercel; configurar o SMTP
    no Supabase para os e-mails de senha.
 4. **Revisar com quem vai usar.** Passar o [roteiro de aceite](roteiro-demonstracao.md) com a
@@ -113,16 +134,14 @@ Em ordem de prioridade.
    - o que o gestor quer ver primeiro no Início.
 5. **Logo definitivo.** O símbolo atual é provisório; quando o definitivo existir, trocar
    `src/components/marca.tsx`, `app/icon.svg` e os ícones em `public/icons/`.
-6. **Funcionamento offline** (RF04): guardar lançamentos feitos sem sinal e enviar depois. Importa
-   para despensas e câmaras frias sem cobertura.
+6. **Lançamentos sem sinal** (fora da fase 1): hoje o app instalado mostra a página "Sem conexão".
+   O próximo passo seria guardar os lançamentos feitos sem sinal e enviar depois. Importa para
+   despensas e câmaras frias sem cobertura.
 7. **Medir o desempenho em 4G** (RNF09) na prévia, com o celular de alguém da equipe.
 8. **Plano Pro do Supabase** antes do primeiro cliente pagante, pelo backup diário.
 
 ## Decisões em aberto
 
-- **Domínio próprio:** `sl-system.vercel.app` pertence a outra conta da Vercel; hoje o endereço é
-  `sl-system-kuramizu.vercel.app`. Com um domínio próprio (por exemplo `app.slsystem.com.br`), os
-  links enviados aos fornecedores ficam mais confiáveis.
-- **Prévias protegidas:** as prévias pedem login na Vercel. Para mostrar a demonstração a um
-  cliente sem conta na Vercel, ou se publica a demonstração em produção, ou se gera um link de
-  compartilhamento.
+- **Domínio próprio:** com um domínio próprio (por exemplo `estoquegestor.kuramizu.com`, que aceita
+  o ponto), os links enviados aos fornecedores ficam mais confiáveis. Basta apontar o DNS para a
+  Vercel e adicionar o domínio ao projeto.
