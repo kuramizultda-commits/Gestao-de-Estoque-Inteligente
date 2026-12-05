@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <defs>
+    <clipPath id="gota">
+      <path d="M24 3.5C24 3.5 9.5 19.6 9.5 30.2a14.5 14.5 0 0 0 29 0C38.5 19.6 24 3.5 24 3.5Z"/>
+    </clipPath>
+    <linearGradient id="agua" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4da9f2"/>
+      <stop offset="0.55" stop-color="#2f7ce9"/>
+      <stop offset="1" stop-color="#1d52c5"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#gota)">
+    <rect width="48" height="48" fill="#111a40"/>
+    <path d="M0 27.5c4 0 6-1.6 10-1.6s6 1.6 10 1.6 6-1.6 10-1.6 6 1.6 10 1.6 6-1.6 8-1.6V48H0Z" fill="url(#agua)"/>
+    <path d="M14 36.5h20" stroke="#f8f8f5" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+  </g>
+</svg>

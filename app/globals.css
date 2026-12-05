@@ -1,0 +1,131 @@
+@import "tailwindcss";
+
+/*
+ * SL System: identidade herdada de kuramizu.com.
+ * deep = azul-profundo (chrome), flow = azul de ação e "líquido" dos níveis,
+ * mist = neutros quentes do chão, amber = abaixo do mínimo, pink = erro.
+ */
+@theme {
+  --font-sans: var(--fonte-figtree), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--fonte-sora), var(--fonte-figtree), ui-sans-serif, system-ui, sans-serif;
+
+  --color-deep-600: #2c3d85;
+  --color-deep-700: #21306e;
+  --color-deep-800: #182455;
+  --color-deep-900: #111a40;
+  --color-deep-950: #0a102b;
+
+  --color-flow-50: #eff6ff;
+  --color-flow-100: #dbeafe;
+  --color-flow-200: #c0dcfc;
+  --color-flow-300: #94c5fa;
+  --color-flow-400: #5fa5f6;
+  --color-flow-500: #3784ef;
+  --color-flow-600: #2366e2;
+  --color-flow-700: #1d52c5;
+
+  --color-mist-50: #f8f8f5;
+  --color-mist-100: #f0efeb;
+  --color-mist-200: #e2e1da;
+  --color-mist-300: #cbcac0;
+  --color-mist-400: #a4a397;
+  --color-mist-500: #807f74;
+  --color-mist-600: #64635a;
+  --color-mist-700: #4a4943;
+  --color-mist-800: #2f2e2a;
+  --color-mist-900: #1c1c19;
+
+  --color-amber-50: #fff8eb;
+  --color-amber-100: #ffeac2;
+  --color-amber-500: #f99c00;
+  --color-amber-600: #dd7700;
+  --color-amber-700: #b75302;
+  --color-amber-800: #94400a;
+
+  --color-pink-50: #fff0f7;
+  --color-pink-100: #ffe2f0;
+  --color-pink-600: #e30076;
+  --color-pink-700: #bf0061;
+
+  --color-verde-50: #effaf3;
+  --color-verde-600: #1d8a4e;
+  --color-verde-700: #176d3e;
+
+  --radius-2xl: 1rem;
+  --radius-3xl: 1.5rem;
+
+  --shadow-macia: 0 1px 2px rgb(10 16 43 / 0.04), 0 6px 18px -8px rgb(10 16 43 / 0.12);
+  --shadow-elevada: 0 2px 4px rgb(10 16 43 / 0.06), 0 18px 40px -16px rgb(10 16 43 / 0.28);
+
+  --ease-saida: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+    color-scheme: light;
+  }
+
+  body {
+    font-feature-settings: "tnum" 0;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-flow-500);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--color-flow-200);
+    color: var(--color-deep-950);
+  }
+
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  input[type="number"] {
+    -moz-appearance: textfield;
+  }
+}
+
+@utility numeros {
+  font-variant-numeric: tabular-nums;
+}
+
+/* O "líquido" do nível muda de altura com transição curta e assentada. */
+@utility nivel-transicao {
+  transition:
+    width 220ms var(--ease-saida),
+    background-color 180ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+  }
+}
+
+@keyframes pulso-esqueleto {
+  50% {
+    opacity: 0.55;
+  }
+}
+
+@utility esqueleto {
+  background: var(--color-mist-200);
+  border-radius: 0.5rem;
+  animation: pulso-esqueleto 1.4s ease-in-out infinite;
+}
+
+@keyframes subir {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+}
