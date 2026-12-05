@@ -15,8 +15,8 @@ feita para ser refinada a partir do uso.
 | Onde | Endereço | Banco |
 |---|---|---|
 | Na sua máquina | `npm run dev` → `http://localhost:3000` | `kuramizu-dev` |
-| Prévia na Vercel | gerada a cada push numa branch (pede login na Vercel) | `kuramizu-dev` |
-| Produção | `https://sl-system-kuramizu.vercel.app` | `kuramizu-prod` (ainda sem as tabelas) |
+| Prévia na Vercel | `https://sl-system-git-vscode-claude-kura-mizu.vercel.app` (pede login na Vercel) | `kuramizu-dev` |
+| Produção | `https://sl-system-kuramizu.vercel.app` | `kuramizu-prod` (tabelas prontas, ainda sem usuários) |
 
 A demonstração é a **Padaria Pão Dourado**, dentro do `kuramizu-dev`, com 13 produtos (4 em
 alerta), fornecedores, cotações e compras dos últimos meses.
@@ -98,12 +98,11 @@ foi medido.
 
 Em ordem de prioridade.
 
-1. **Publicar a versão nova na Vercel.** O projeto já se chama `sl-system` e tem as variáveis.
-   Falta enviar o código: commit e push desta branch e conectar o repositório ao projeto na Vercel
-   (Settings → Git). Cada push vira uma prévia ligada ao `kuramizu-dev`.
-2. **Preparar a produção.** Aplicar as migrations no `kuramizu-prod` ([guia](guia-supabase.md),
-   seção 4.4), configurar autenticação e endereços de retorno (seção 2), criar sua conta de
-   suporte (seção 6) e só então publicar em produção.
+1. **Conectar o GitHub à Vercel** (Settings → Git do projeto `sl-system`) e fazer o merge do
+   PR #2 na `main`. Hoje a produção foi publicada à mão a partir da branch `VScode-Claude`.
+2. **Abrir a produção para uso.** O banco já está pronto; falta configurar a autenticação e os
+   endereços de retorno no `kuramizu-prod` ([guia](guia-supabase.md), seção 2), criar sua conta
+   de suporte (seção 6) e, por ela, o primeiro cliente.
 3. **E-mail.** Verificar o domínio no Resend e criar `EMAIL_REMETENTE` na Vercel; configurar o SMTP
    no Supabase para os e-mails de senha.
 4. **Revisar com quem vai usar.** Passar o [roteiro de aceite](roteiro-demonstracao.md) com a
