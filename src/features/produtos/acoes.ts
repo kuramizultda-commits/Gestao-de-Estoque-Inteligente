@@ -7,6 +7,7 @@ import { falha, traduzirErro, type Resultado } from "@/lib/acoes";
 import { exigirGestor } from "@/lib/contexto";
 import { lerDecimal } from "@/lib/format/numero";
 import type { Database } from "@/lib/supabase/database.types";
+import { VALORES_UNIDADE } from "./unidades";
 
 type InsertMovimentacao = Database["public"]["Tables"]["movimentacao"]["Insert"];
 
@@ -34,7 +35,8 @@ export async function salvarProduto(_: Resultado<unknown>, dados: FormData): Pro
   const ativo = idExistente ? dados.get("ativo") === "on" : true;
 
   if (!nome) return falha("Informe o nome do produto.");
-  if (!unidade) return falha("Informe a unidade (kg, un, L…).");
+  if (!unidade) return falha("Escolha a unidade (kg, un, L…).");
+  if (!idExistente && !VALORES_UNIDADE.includes(unidade)) return falha("Escolha a unidade na lista.");
   if (minimo === null || minimo < 0) return falha("Informe o estoque mínimo (pode ser 0).");
   if (custoTexto && (custo === null || custo < 0)) return falha("Custo unitário inválido.");
   if (inicial === null || inicial < 0) return falha("Estoque inicial inválido.");
@@ -48,6 +50,7 @@ export async function salvarProduto(_: Resultado<unknown>, dados: FormData): Pro
       supabase.from("produto_fornecedor").select("fornecedor_id").eq("produto_id", idExistente),
     ]);
     if (!atual) return falha("Produto não encontrado.");
+    if (unidade !== atual.unidade && !VALORES_UNIDADE.includes(unidade)) return falha("Escolha a unidade na lista.");
     const atuais = new Set((vinculos ?? []).map((v) => v.fornecedor_id));
     remover = [...atuais].filter((f) => exibidos.has(f) && !desejados.has(f));
     adicionar = [...desejados].filter((f) => !atuais.has(f));

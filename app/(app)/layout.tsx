@@ -2,6 +2,8 @@ import { LifeBuoy } from "lucide-react";
 import Link from "next/link";
 import { SimboloMarca } from "@/components/marca";
 import { Selo } from "@/components/ui/selo";
+import { AvisoCotacaoRespondida } from "@/features/cotacoes/aviso-respondida";
+import { cotacoesRespondidas } from "@/features/cotacoes/respondidas";
 import { BarraInferior, BarraLateral } from "@/features/shell/navegacao";
 import { encerrarSessaoSuporte } from "@/features/suporte/acoes";
 import { exigirContexto } from "@/lib/contexto";
@@ -13,7 +15,7 @@ export default async function LayoutApp({ children }: { children: React.ReactNod
   const est = ctx.estabelecimento.id;
   const gestor = ctx.perfil === "gestor";
 
-  const [alertas, solicitacoes, pedidos] = await Promise.all([
+  const [alertas, solicitacoes, pedidos, respondidas] = await Promise.all([
     supabase.from("produto_em_alerta").select("id", { count: "exact", head: true }).eq("estabelecimento_id", est),
     supabase
       .from("solicitacao_reposicao")
@@ -27,12 +29,16 @@ export default async function LayoutApp({ children }: { children: React.ReactNod
           .eq("estabelecimento_id", est)
           .eq("status", "aguardando_aprovacao")
       : Promise.resolve({ count: 0 }),
+    gestor ? cotacoesRespondidas(supabase, est) : Promise.resolve([]),
   ]);
   const contagens = {
-    alertas: alertas.count ?? 0,
+    // Para o gestor, cotação respondida também é alerta: falta gerar o pedido.
+    alertas: (alertas.count ?? 0) + respondidas.length,
     solicitacoes: solicitacoes.count ?? 0,
     pedidos: pedidos.count ?? 0,
+    cotacoes: respondidas.length,
   };
+  const maisRecente = respondidas[0];
 
   return (
     <div className="min-h-dvh lg:grid lg:grid-cols-[16.5rem_minmax(0,1fr)]">
@@ -77,6 +83,14 @@ export default async function LayoutApp({ children }: { children: React.ReactNod
         </main>
       </div>
       <BarraInferior perfil={ctx.perfil} ehDemo={ctx.estabelecimento.ehDemo} contagens={contagens} nome={ctx.nome} />
+      {maisRecente && (
+        <AvisoCotacaoRespondida
+          cotacaoId={maisRecente.id}
+          respondidoEm={maisRecente.ultimaResposta}
+          fornecedores={maisRecente.fornecedores}
+          pendentes={respondidas.length}
+        />
+      )}
     </div>
   );
 }

@@ -9,7 +9,12 @@ import { Selo } from "@/components/ui/selo";
 import { mapaUsuarios } from "@/features/estoque/dados";
 import { totalPedido } from "@/features/painel/dados";
 import { cancelarPedido, decidirPedido, receberPedido } from "@/features/pedidos/acoes";
+import { comparativoDosPedidos } from "@/features/pedidos/comparativo";
+import { ComparativoPrecos } from "@/features/pedidos/comparativo-precos";
+import { envioDosPedidos } from "@/features/pedidos/dados";
+import { EnviarPedido } from "@/features/pedidos/enviar-pedido";
 import { exigirGestor } from "@/lib/contexto";
+import { emailConfigurado } from "@/lib/email";
 import { formatarData, formatarDataHora, formatarMoeda, formatarQuantidade } from "@/lib/format";
 
 export const metadata: Metadata = { title: "Pedidos" };
@@ -32,7 +37,7 @@ export default async function PaginaPedidos({ searchParams }: { searchParams: Pr
     supabase
       .from("pedido")
       .select(
-        "id, status, criado_em, recebido_em, frete, cotacao_id, fornecedor(nome, prazo_entrega_dias), item_pedido(id, quantidade, preco_unitario, produto(nome, unidade)), aprovacao(decisao, decidido_em, decidido_por, observacao)",
+        "id, status, criado_em, recebido_em, recebido_por, enviado_fornecedor_em, enviado_fornecedor_canal, enviado_fornecedor_por, frete, cotacao_id, fornecedor_id, fornecedor(nome, prazo_entrega_dias), item_pedido(id, produto_id, quantidade, preco_unitario, produto(nome, unidade)), aprovacao(decisao, decidido_em, decidido_por, observacao)",
       )
       .eq("estabelecimento_id", ctx.estabelecimento.id)
       .order("criado_em", { ascending: false })
@@ -40,6 +45,22 @@ export default async function PaginaPedidos({ searchParams }: { searchParams: Pr
     mapaUsuarios(supabase, ctx.estabelecimento.id),
   ]);
   const pedidos = (data ?? []).sort((a, b) => ordem.indexOf(a.status) - ordem.indexOf(b.status));
+  const [comparativos, envios] = await Promise.all([
+    comparativoDosPedidos(supabase, pedidos.filter((p) => p.status === "aguardando_aprovacao")),
+    envioDosPedidos(
+      supabase,
+      ctx.estabelecimento.nome,
+      pedidos.filter((p) => p.status === "aprovado").map((p) => p.id),
+    ),
+  ]);
+  const emailAutomatico = emailConfigurado();
+  const canalTexto = { whatsapp: "WhatsApp", email: "e-mail", link: "mensagem copiada" } as const;
+  const situacaoEnvio = (p: (typeof pedidos)[number]) =>
+    p.enviado_fornecedor_em
+      ? `Enviado ao fornecedor por ${canalTexto[p.enviado_fornecedor_canal ?? "link"]} em ${formatarDataHora(p.enviado_fornecedor_em)}${
+          p.enviado_fornecedor_por ? ` por ${usuarios.get(p.enviado_fornecedor_por) ?? "gestor"}` : ""
+        }.`
+      : null;
 
   return (
     <>
@@ -114,8 +135,20 @@ export default async function PaginaPedidos({ searchParams }: { searchParams: Pr
                     {decisao.decisao === "aprovado" ? "Aprovado" : "Recusado"} por {usuarios.get(decisao.decidido_por) ?? "gestor"} em{" "}
                     {formatarDataHora(decisao.decidido_em)}
                     {decisao.observacao && ` · “${decisao.observacao}”`}
-                    {p.recebido_em && ` · recebido em ${formatarDataHora(p.recebido_em)}`}
                   </p>
+                )}
+                {p.recebido_em && (
+                  <p className="border-t border-mist-200 px-4 py-2.5 text-sm text-mist-600 sm:px-5">
+                    Recebido em {formatarDataHora(p.recebido_em)}
+                    {p.recebido_por && <> por <span className="font-medium text-deep-900">{usuarios.get(p.recebido_por) ?? "usuário removido"}</span></>}
+                    {p.status === "recebido" && situacaoEnvio(p) && ` · ${situacaoEnvio(p)}`}
+                  </p>
+                )}
+
+                {p.status === "aguardando_aprovacao" && <ComparativoPrecos itens={comparativos.get(p.id) ?? []} />}
+
+                {p.status === "aprovado" && envios.get(p.id) && !ctx.suporte && (
+                  <EnviarPedido envio={envios.get(p.id)!} emailAutomatico={emailAutomatico} situacao={situacaoEnvio(p)} />
                 )}
 
                 {p.status === "aguardando_aprovacao" && !ctx.suporte && (

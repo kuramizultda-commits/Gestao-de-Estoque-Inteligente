@@ -176,7 +176,12 @@ async function InicioGestor({ ctx }: { ctx: Ctx }) {
                   return (
                     <li key={c.id}>
                       <Link href={`/cotacoes/${c.id}`} className="flex items-center justify-between gap-3 px-4 py-3 hover:bg-mist-50 sm:px-5">
-                        <span className="text-[0.95rem] text-deep-950">Cotação de {formatarData(c.criado_em)}</span>
+                        <span className="min-w-0">
+                          <span className="block text-[0.95rem] text-deep-950">Cotação de {formatarData(c.criado_em)}</span>
+                          {respondidas > 0 && (
+                            <span className="block text-sm font-semibold text-flow-700">Pronta para gerar pedido</span>
+                          )}
+                        </span>
                         <Selo tom={respondidas ? "info" : "neutro"}>
                           {respondidas} de {c.cotacao_fornecedor.length} responderam
                         </Selo>

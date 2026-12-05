@@ -55,7 +55,7 @@ As senhas estão no `.env.local` (`DEMO_GESTOR_SENHA` e `DEMO_EQUIPE_SENHA`), fo
 | Estoque | `/estoque` | Todos | Lista com nível de cada produto, busca, filtro por situação, categoria e local | RF11 |
 | Produto | `/estoque/[id]` | Todos | Nível, últimas movimentações e pedido de reposição | RF08, RF16 |
 | Movimentar | `/estoque/movimentar` | Todos | Saída, entrada ou contagem com botões grandes; mostra o nível depois do lançamento e avisa se vai ficar abaixo do mínimo | RF03, RF08 |
-| Alertas | `/alertas` | Todos | Produtos no mínimo ou abaixo, com quantidade sugerida e atalho para cotar | RF11, RF12 |
+| Alertas | `/alertas` | Todos | Produtos no mínimo ou abaixo, com quantidade sugerida e atalho para cotar. Para o gestor, também as cotações já respondidas que esperam pedido | RF11, RF12 |
 | Solicitações | `/solicitacoes` | Todos | A equipe pede reposição; o gestor atende ou recusa | RF16 |
 | Produtos | `/produtos`, `/produtos/novo`, `/produtos/[id]` | Gestor | Cadastro com unidade, categoria, local (estoque, prateleira...), mínimo, custo e fornecedores. Busca por nome; filtros por categoria, local, faixa de custo e situação; ordenação por nome, custo, valor em estoque ou saldo | RF05, RF07 |
 | Categorias | `/produtos/categorias` | Gestor | Criar, renomear e excluir categorias; ver quantos produtos há em cada uma | RF05 |
@@ -64,7 +64,7 @@ As senhas estão no `.env.local` (`DEMO_GESTOR_SENHA` e `DEMO_EQUIPE_SENHA`), fo
 | Cotações | `/cotacoes`, `/cotacoes/nova` | Gestor | Monta a cotação com os itens em alerta e gera um link por fornecedor (link, e-mail ou WhatsApp) | RF12, RF13 |
 | Comparativo | `/cotacoes/[id]` | Gestor | Preço por item, frete, prazo e pedido mínimo lado a lado; destaca o menor; gera os pedidos | RF15 |
 | Resposta do fornecedor | `/cotacao/[token]` | Fornecedor | Página pública, sem conta, feita para celular; o fornecedor só vê os próprios preços | RF14, RNF07 |
-| Pedidos | `/pedidos` | Gestor | Aprovar, recusar, receber (dá entrada no estoque) ou cancelar | RF16 |
+| Pedidos | `/pedidos` | Gestor | Aprovar (com comparativo de preços da mesma cotação, das cotações anteriores e do último preço pago), recusar, enviar o pedido ao fornecedor, receber (dá entrada no estoque e registra quem recebeu) ou cancelar | RF15, RF16 |
 | Histórico | `/historico` | Gestor | Movimentações, preços pagos e alterações; nada pode ser editado ou apagado | RF09, RF10 |
 | Financeiro | `/financeiro` | Gestor | Gasto por período, por categoria e por fornecedor; valor em estoque por categoria; economia obtida com o menor orçamento | RF17, RF18, RF19 |
 | Usuários | `/usuarios` | Gestor | Cria acesso com senha provisória, muda perfil, desativa; mostra as sessões de suporte | RF21, RF23 |
@@ -89,6 +89,23 @@ outro (RNF07); interface em português, valores em reais e datas no formato bras
 backup diário (RNF08) depende do plano Pro do Supabase. O tempo de carga em 4G (RNF09) ainda não
 foi medido.
 
+## Do orçamento ao pedido
+
+1. O gestor cria a cotação e envia o link a cada fornecedor por WhatsApp, e-mail ou link copiado. O
+   sistema guarda por qual canal cada link saiu.
+2. O fornecedor responde pelo link, sem criar conta.
+3. Chegou resposta: sobe um aviso na tela do gestor, e a cotação aparece em **Alertas** e com o selo
+   "Gerar pedido" em **Cotações** até virar pedido.
+4. No comparativo, o gestor escolhe o fornecedor de cada item e gera os pedidos.
+5. Em **Pedidos**, cada pedido a aprovar mostra o preço escolhido contra os outros fornecedores da
+   mesma cotação, as últimas cotações do mesmo produto e o último preço pago.
+6. Aprovado, o pedido volta ao fornecedor **pelo mesmo canal da cotação**: no WhatsApp, abre a
+   conversa com a mensagem do pedido pronta (itens, quantidades, preços, frete, total, prazo e
+   número do pedido); por e-mail, sai pelo sistema quando o remetente estiver configurado ou abre o
+   e-mail do gestor já preenchido. Também dá para copiar a mensagem. Fica registrado quando, por
+   onde e por quem o pedido foi enviado.
+7. Quando a mercadoria chega, "Registrar recebimento" dá entrada no estoque e grava quem recebeu.
+
 ## Regras de cadastro
 
 Estas regras valem no banco, não só na tela: nenhum caminho consegue contorná-las.
@@ -98,6 +115,8 @@ Estas regras valem no banco, não só na tela: nenhum caminho consegue contorná
 - **Fornecedor ativo precisa de produto:** só fica ativo quem tem pelo menos 1 produto associado.
   Tirar o último produto de um fornecedor ativo, pela tela do fornecedor ou pela do produto, é
   bloqueado com uma mensagem que explica o que fazer.
+- **Unidade escolhida numa lista** (un, kg, g, L, mL, dúzia, pacote, caixa, fardo, saco, lata,
+  garrafa, bandeja), sem digitação livre.
 - **Unidade travada:** depois que o produto foi movimentado, cotado ou comprado, a unidade não muda
   (o saldo e o histórico estão nela). A tela mostra a unidade com um cadeado.
 - **Local do produto:** texto livre com sugestões (Estoque, Prateleira, Câmara fria, Freezer,
@@ -105,8 +124,9 @@ Estas regras valem no banco, não só na tela: nenhum caminho consegue contorná
 
 ## O que foi verificado
 
-- 69 testes automáticos passando, 51 deles sobre as regras do banco (quem vê o quê, saldo,
-  aprovação, histórico imutável, contato e produtos do fornecedor, unidade travada); verificação de
+- 82 testes automáticos passando, 57 deles sobre as regras do banco (quem vê o quê, saldo,
+  aprovação, histórico imutável, contato e produtos do fornecedor, unidade travada, envio do
+  pedido e quem recebeu); verificação de
   tipos, análise do código e build de produção sem erros.
 - Busca e filtros de produtos, seleção de produtos no fornecedor, regras de contato e a página sem
   conexão testados num navegador real, no notebook e no celular.

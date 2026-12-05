@@ -7,8 +7,7 @@ import { estiloBotao } from "@/components/ui/button";
 import { Campo, Input, Opcao, Select } from "@/components/ui/campo";
 import { paraCampo } from "@/lib/format/numero";
 import { salvarProduto } from "./acoes";
-
-const unidades = ["un", "kg", "g", "L", "mL", "cx", "pct", "dz", "fardo", "lata", "saco"];
+import { opcoesUnidade } from "./unidades";
 
 export type ValoresProduto = {
   id: string;
@@ -61,12 +60,13 @@ export function FormProduto({
             </Campo>
           ) : (
             <Campo rotulo="Unidade" htmlFor="unidade" dica="Como o item é contado. Não muda depois da primeira movimentação.">
-              <Input id="unidade" name="unidade" list="unidades" defaultValue={produto?.unidade ?? "un"} required />
-              <datalist id="unidades">
-                {unidades.map((u) => (
-                  <option key={u} value={u} />
+              <Select id="unidade" name="unidade" defaultValue={produto?.unidade ?? "un"} required>
+                {opcoesUnidade(produto?.unidade).map((u) => (
+                  <option key={u.valor} value={u.valor}>
+                    {u.rotulo}
+                  </option>
                 ))}
-              </datalist>
+              </Select>
             </Campo>
           )}
           <Campo rotulo="Estoque mínimo" htmlFor="estoque_minimo" dica="Abaixo disso o sistema avisa.">

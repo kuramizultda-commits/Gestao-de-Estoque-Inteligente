@@ -1,5 +1,8 @@
 import "server-only";
 
+/** O sistema consegue enviar e-mail sozinho (chave e remetente configurados). */
+export const emailConfigurado = () => Boolean(process.env.RESEND_API_KEY && process.env.EMAIL_REMETENTE);
+
 /** E-mail transacional pelo Resend (RF13). Sem SDK: uma chamada HTTP. */
 export async function enviarEmail(para: string, assunto: string, texto: string): Promise<{ ok: boolean; erro?: string }> {
   const chave = process.env.RESEND_API_KEY;
