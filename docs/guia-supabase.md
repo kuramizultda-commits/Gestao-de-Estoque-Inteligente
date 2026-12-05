@@ -186,9 +186,10 @@ O CLI lista as migrations pendentes e pede confirmação. Confirme.
 **Como saber que deu certo:** no final aparece algo como "Finished supabase db push". Depois, no
 painel, **Table Editor** mostra as tabelas (`estabelecimento`, `usuario`, `produto`, etc.).
 
-> **Situação em dezembro de 2026:** as quatro migrations já estão aplicadas no `kuramizu-dev` e
-> funcionam lá. O `kuramizu-prod` ainda está vazio. Se o `db push` der erro, **copie a mensagem
-> inteira** e envie para quem desenvolve; não tente corrigir sozinho.
+> **Situação em dezembro de 2026:** as quatro migrations estão aplicadas nos dois projetos, com o
+> histórico registrado em `supabase_migrations.schema_migrations`; o próximo `db push` só envia as
+> novas. O `kuramizu-prod` ainda não tem nenhum usuário. Se o `db push` der erro, **copie a
+> mensagem inteira** e envie para quem desenvolve; não tente corrigir sozinho.
 
 ### 4.3 Conferir se as regras estão ativas
 
@@ -300,8 +301,11 @@ O projeto na Vercel se chama **`sl-system`** e responde em `https://sl-system-ku
 Sem `EMAIL_REMETENTE`, o botão "Enviar por e-mail" da cotação avisa que o e-mail não está
 configurado; link e WhatsApp continuam funcionando.
 
-> **Antes do primeiro deploy de produção**, aplique as migrations no `kuramizu-prod` (seção 4.4).
-> Sem elas, a produção abre a tela de login mas nenhum acesso funciona.
+As funções do servidor rodam em São Paulo (`gru1`), perto do banco. O endereço antigo
+`kuramizu-gestao-estoque.vercel.app` continua ligado ao projeto e mostra o mesmo sistema.
+
+**Publicação automática:** conecte o repositório em **Settings → Git** do projeto `sl-system`.
+Depois disso, cada push numa branch gera uma prévia e cada merge na `main` publica em produção.
 
 **Marque a variável `SUPABASE_SECRET_KEY` como *Sensitive*** (opção que aparece ao criar), para que
 ela não possa ser lida depois no painel.
