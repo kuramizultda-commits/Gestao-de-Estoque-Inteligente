@@ -5,13 +5,13 @@ primary_target: "app/(app)/layout.tsx"
 related_targets: ["app/(auth)/login/page.tsx","app/cotacao/[token]/page.tsx","app/(suporte)/suporte/page.tsx"]
 ---
 
-# EstoqueGestor: área logada e páginas públicas (app inteiro, fase 1)
+# Zaiko System: área logada e páginas públicas (app inteiro, fase 1)
 
-Scope: todas as telas do EstoqueGestor (login, shell, início, estoque, movimentação, cadastros, alertas, solicitações, cotações, pedidos, histórico, financeiro, usuários, demonstração, suporte, página pública do fornecedor). Visitor mode: **Operate**.
+Scope: todas as telas do Zaiko System (login, shell, início, estoque, movimentação, cadastros, alertas, solicitações, cotações, pedidos, histórico, financeiro, usuários, demonstração, suporte, página pública do fornecedor). Visitor mode: **Operate**.
 
 Audience and job: Equipe lança e conta estoque no celular, em pé e com pressa; Gestor decide compras no notebook; Fornecedor responde preço pelo celular sem conta.
 
-Constraints: marca pinada (paleta e fontes do kuramizu.com; "EstoqueGestor by KuraMizu"; tom profissional e neutro); toque primeiro (alvos ≥44px); Equipe nunca vê R$; pt-BR; 3s em 4G. Build path: code-led (sem geração de imagem nesta sessão). Concept tournament not run: world pinned by the brand and structure specified by the user; disclosed to the user.
+Constraints: marca pinada (paleta e fontes do kuramizu.com; "Zaiko System by KuraMizu"; tom profissional e neutro); toque primeiro (alvos ≥44px); Equipe nunca vê R$; pt-BR; 3s em 4G. Build path: code-led (sem geração de imagem nesta sessão). Concept tournament not run: world pinned by the brand and structure specified by the user; disclosed to the user.
 
 ## Direction contract
 

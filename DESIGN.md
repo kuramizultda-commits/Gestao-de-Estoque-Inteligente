@@ -1,4 +1,4 @@
-# DESIGN.md: EstoqueGestor
+# DESIGN.md: Zaiko System
 
 Sistema visual da primeira versão. Fonte de verdade dos valores: `app/globals.css` (`@theme`).
 Contexto de produto: [PRODUCT.md](PRODUCT.md).

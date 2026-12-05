@@ -39,7 +39,7 @@ export default async function PaginaCotacaoPublica({ params }: { params: Promise
       <header className="bg-deep-950 px-4 pt-5 pb-14 text-white">
         <div className="mx-auto max-w-lg">
           <p className="text-sm text-flow-200/80">Pedido de orçamento</p>
-          <h1 className="mt-1 font-display text-2xl font-semibold tracking-tight">{dados.estabelecimento ?? "EstoqueGestor"}</h1>
+          <h1 className="mt-1 font-display text-2xl font-semibold tracking-tight">{dados.estabelecimento ?? "Zaiko System"}</h1>
           {dados.situacao === "aberto" && (
             <p className="mt-1.5 text-[0.95rem] text-flow-100/80">
               Para {dados.fornecedor}. Informe seus preços até {dados.expira_em ? formatarData(dados.expira_em) : "o prazo"}. Outros
@@ -66,7 +66,7 @@ export default async function PaginaCotacaoPublica({ params }: { params: Promise
         )}
         <footer className="mt-10 flex items-center justify-center gap-2 text-sm text-mist-500">
           <SimboloMarca className="size-5" />
-          Enviado pelo EstoqueGestor by KuraMizu
+          Enviado pelo Zaiko System by KuraMizu
         </footer>
       </main>
     </div>

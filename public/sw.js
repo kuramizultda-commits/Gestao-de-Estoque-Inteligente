@@ -1,7 +1,7 @@
-// EstoqueGestor: service worker (RF04).
+// Zaiko System: service worker (RF04).
 // Guarda só arquivos estáticos e a página "sem conexão". Telas com dados nunca vão para o cache:
 // elas dependem de login e mudam o tempo todo.
-const VERSAO = "estoquegestor-v1";
+const VERSAO = "zaiko-v1";
 const OFFLINE = "/offline";
 const PRE_CARREGAR = [OFFLINE, "/icon.svg", "/icons/icone-192.png", "/icons/icone-512.png"];
 

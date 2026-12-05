@@ -28,6 +28,6 @@ export function textoCotacao(estabelecimento: string, fornecedor: string, url: s
     "",
     "O link vale por 7 dias.",
     "",
-    "EstoqueGestor by KuraMizu",
+    "Zaiko System by KuraMizu",
   ].join("\n");
 }

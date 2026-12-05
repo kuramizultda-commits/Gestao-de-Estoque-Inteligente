@@ -58,10 +58,10 @@ juntos. A implantação é presencial, com acompanhamento nos primeiros 30 dias.
 
 ## Brand Commitments
 
-- Nome do produto: **EstoqueGestor**, assinado como **"EstoqueGestor by KuraMizu"** (EstoqueGestor em destaque,
+- Nome do produto: **Zaiko System**, assinado como **"Zaiko System by KuraMizu"** (Zaiko System em destaque,
   KuraMizu discreto).
 - Identidade visual herdada do site oficial kuramizu.com.
-- Logo do EstoqueGestor: ainda não existe; usar marca provisória até o definitivo.
+- Logo do Zaiko System: ainda não existe; usar marca provisória até o definitivo.
 - Tom de voz: **profissional e neutro**, impessoal ("Item abaixo do estoque mínimo. Solicitar
   reposição."), sem gírias nem exclamações.
 

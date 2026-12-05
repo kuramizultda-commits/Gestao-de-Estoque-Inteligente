@@ -7,12 +7,27 @@ import "./globals.css";
 const sora = Sora({ subsets: ["latin"], weight: ["500", "600", "700"], variable: "--fonte-sora" });
 const figtree = Figtree({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--fonte-figtree" });
 
+const descricao =
+  "Zaiko System by KuraMizu: controle de estoque e compras para padarias, restaurantes e cafeterias. " +
+  "Alertas de estoque mínimo, cotação com fornecedores por link ou WhatsApp e acompanhamento de gastos, no celular.";
+
 export const metadata: Metadata = {
-  title: { default: "EstoqueGestor", template: "%s · EstoqueGestor" },
-  description: "Estoque e compras para padarias, restaurantes e cafeterias. EstoqueGestor by KuraMizu.",
-  applicationName: "EstoqueGestor",
+  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || "https://zaikosystem.vercel.app"),
+  title: { default: "Zaiko System · Controle de estoque e compras", template: "%s · Zaiko System" },
+  description: descricao,
+  applicationName: "Zaiko System",
+  keywords: ["Zaiko System", "zaikosystem", "KuraMizu", "controle de estoque", "gestão de estoque", "estoque para padaria", "estoque para restaurante", "cotação de fornecedores"],
+  authors: [{ name: "KuraMizu" }],
   icons: { apple: "/icons/icone-192.png" },
-  appleWebApp: { title: "EstoqueGestor", statusBarStyle: "black-translucent" },
+  appleWebApp: { title: "Zaiko System", statusBarStyle: "black-translucent" },
+  openGraph: {
+    type: "website",
+    locale: "pt_BR",
+    siteName: "Zaiko System",
+    title: "Zaiko System · Controle de estoque e compras",
+    description: descricao,
+    images: [{ url: "/icons/icone-512.png", width: 512, height: 512, alt: "Zaiko System" }],
+  },
 };
 
 export const viewport: Viewport = { themeColor: "#0a102b" };

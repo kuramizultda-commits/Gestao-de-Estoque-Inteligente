@@ -16,7 +16,7 @@ export default function PaginaOffline() {
         <WifiOff aria-hidden className="mx-auto mt-8 size-10 text-mist-500" />
         <h1 className="mt-4 font-display text-2xl font-semibold text-deep-950">Sem conexão</h1>
         <p className="mt-1.5 text-mist-600">
-          O EstoqueGestor precisa de internet para mostrar e salvar o estoque. Assim que o sinal voltar, tente de novo.
+          O Zaiko System precisa de internet para mostrar e salvar o estoque. Assim que o sinal voltar, tente de novo.
         </p>
         <TentarDeNovo />
       </div>

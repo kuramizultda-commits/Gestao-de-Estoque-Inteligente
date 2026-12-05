@@ -1,4 +1,4 @@
-# EstoqueGestor: visão geral da primeira versão
+# Zaiko System: visão geral da primeira versão
 
 Situação em 5 de dezembro de 2026. Este documento mostra o que já existe, o que cada tela faz,
 quais requisitos estão atendidos e o que falta. Use-o para decidir a ordem dos próximos ajustes.
@@ -15,12 +15,13 @@ feita para ser refinada a partir do uso.
 | Onde | Endereço | Banco |
 |---|---|---|
 | Na sua máquina | `npm run dev` → `http://localhost:3000` | `kuramizu-dev` |
-| Testes e desenvolvimento | `https://estoquegestor-kuramizu-teste.vercel.app` (branch `VScode-Claude`, aberto sem login na Vercel) | `kuramizu-dev` |
-| Clientes (produção) | `https://estoquegestor-kuramizu.vercel.app` | `kuramizu-prod` |
+| Testes e desenvolvimento | `https://zaikosystem-teste.vercel.app` (branch `VScode-Claude`, aberto sem login na Vercel) | `kuramizu-dev` |
+| Clientes (produção) | `https://zaikosystem.vercel.app` | `kuramizu-prod` |
 
-A Vercel não aceita ponto dentro do nome de um endereço `.vercel.app`, por isso `estoquegestor.kuramizu`
-virou `estoquegestor-kuramizu`, e o de testes ganhou `-teste` no fim. Os endereços antigos
-(`sl-system-kuramizu`, `sl-system-demo` e `kuramizu-gestao-estoque`) continuam respondendo.
+O endereço de clientes é o próprio nome do produto, sem hífen nem sobrenome, para ser fácil de
+digitar e de achar numa busca. (`zaiko-system.vercel.app` já pertence a outra conta da Vercel.) Os
+endereços antigos (`estoquegestor-kuramizu`, `estoquegestor-kuramizu-teste`, `sl-system-kuramizu`,
+`sl-system-demo` e `kuramizu-gestao-estoque`) continuam respondendo.
 
 A demonstração é a **Padaria Pão Dourado**, dentro do `kuramizu-dev`, com 13 produtos (4 em
 alerta), fornecedores, cotações e compras dos últimos meses.
@@ -34,7 +35,7 @@ As senhas estão no `.env.local` (`DEMO_GESTOR_SENHA` e `DEMO_EQUIPE_SENHA`), fo
 
 ## Identidade visual
 
-- **Nome:** EstoqueGestor by KuraMizu. Logo provisório: uma gota com nível de água e a linha do mínimo
+- **Nome:** Zaiko System by KuraMizu. Logo provisório: uma gota com nível de água e a linha do mínimo
   (`src/components/marca.tsx`, `app/icon.svg`).
 - **Cores:** as do kuramizu.com. Azul-marinho profundo (`#0a102b`) na moldura, azul "flow"
   (`#3784ef`) nas ações e nos níveis, neutros quentes de fundo, âmbar só para "abaixo do mínimo".
@@ -120,7 +121,7 @@ Estas regras valem no banco, não só na tela: nenhum caminho consegue contorná
 
 Em ordem de prioridade.
 
-1. **Conectar o GitHub à Vercel** (Settings → Git do projeto `estoquegestor`) e fazer o merge do
+1. **Conectar o GitHub à Vercel** (Settings → Git do projeto `zaiko-system`) e fazer o merge do
    PR #2 na `main`. Hoje a produção é publicada à mão a partir da branch `VScode-Claude`.
 2. **Atualizar os endereços de retorno no Supabase** para os endereços novos, nos dois projetos
    ([guia](guia-supabase.md), seção 2).
@@ -142,6 +143,6 @@ Em ordem de prioridade.
 
 ## Decisões em aberto
 
-- **Domínio próprio:** com um domínio próprio (por exemplo `estoquegestor.kuramizu.com`, que aceita
-  o ponto), os links enviados aos fornecedores ficam mais confiáveis. Basta apontar o DNS para a
-  Vercel e adicionar o domínio ao projeto.
+- **Domínio próprio:** para aparecer bem no Google e passar mais confiança nos links enviados aos
+  fornecedores, o ideal é registrar `zaikosystem.com.br` (ou `.com`) e apontar para a Vercel. Um
+  endereço `.vercel.app` funciona, mas os buscadores dão menos peso a ele.
