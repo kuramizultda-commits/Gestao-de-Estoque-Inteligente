@@ -24,17 +24,23 @@ fazer**, **onde fazer** e **como saber que deu certo**.
 
 ---
 
-## 1. Criar os três projetos
+## 1. Criar os projetos
 
-Você vai ter três projetos separados no Supabase. Não misture dados entre eles.
+São dois projetos separados no Supabase. Não misture dados entre eles.
 
-| Projeto | Nome sugerido | Para quê | Plano |
+| Projeto | Nome | Para quê | Plano |
 |---|---|---|---|
-| Desenvolvimento | `kuramizu-dev` | Testes do dia a dia | Gratuito |
-| Demonstração | `kuramizu-demo` | Reunião com clientes (padaria fictícia) | Pro (a projeção prevê US$ 35/mês somando o projeto de demonstração) |
-| Produção | `kuramizu-prod` | Clientes reais | Pro |
+| Desenvolvimento | `kuramizu-dev` (ref `jsjmxdsvbsjlwsdkjkjp`) | Testes do dia a dia, prévias da Vercel e a **demonstração** | Gratuito |
+| Produção | `kuramizu-prod` (ref `robmzoyztrcztqzjtkeo`) | Clientes reais | Gratuito hoje; Pro antes do primeiro cliente pagante (backup diário, RNF08) |
 
-**Passo a passo (repita para cada projeto):**
+A demonstração não tem projeto próprio: ela é um estabelecimento marcado como `eh_demo` dentro do
+`kuramizu-dev` (a "Padaria Pão Dourado"). A função `app.semear_demonstracao` cria os dados e o botão
+**Restaurar demonstração** (tela `/demo`) volta tudo ao estado inicial. Se um dia a demonstração
+precisar ficar isolada, crie um terceiro projeto e repita este guia nele.
+
+Os dois projetos já existem, em São Paulo. O passo a passo abaixo serve para recriar um deles.
+
+**Passo a passo:**
 
 1. Acesse [supabase.com/dashboard](https://supabase.com/dashboard) e entre com sua conta.
 2. Clique em **New project**.
@@ -49,14 +55,14 @@ Você vai ter três projetos separados no Supabase. Não misture dados entre ele
 **Como saber que deu certo:** o painel abre com o menu lateral (Table Editor, SQL Editor etc.) e
 o status "Healthy" no topo.
 
-Depois de criar os três, anote o **Project ref** de cada um (aparece em *Project Settings →
+Depois de criar, anote o **Project ref** de cada um (aparece em *Project Settings →
 General* e no endereço do navegador, algo como `abcdefghijklmnop`). Você vai precisar dele no passo 4.
 
 ---
 
 ## 2. Configurar a autenticação
 
-Faça isso nos projetos **desenvolvimento, demonstração e produção**.
+Faça isso nos dois projetos, **desenvolvimento e produção**.
 
 ### 2.1 Desligar o cadastro aberto
 
@@ -75,8 +81,8 @@ Ninguém se cadastra sozinho: os usuários entram por convite (ADR 0002).
 
 ### 2.3 Verificação em duas etapas (para o suporte)
 
-A conta de suporte exige um segundo fator (TOTP, app autenticador). A tela para cadastrar esse
-fator será feita na Etapa 2 do sistema. Por ora, só ligue a opção:
+A conta de suporte exige um segundo fator (TOTP, app autenticador). O cadastro do fator é feito na
+própria tela `/suporte`, no primeiro acesso. No Supabase, só ligue a opção:
 
 1. **Authentication → Multi-Factor** (ou **MFA**).
 2. Ligue **TOTP** em *Enroll* e em *Verify*.
@@ -88,14 +94,16 @@ Os links de "esqueci a senha" e de convite voltam para o sistema. Eles precisam 
 1. **Authentication → URL Configuration**.
 2. **Site URL:** o endereço principal do sistema.
    - Produção: `https://app.seudominio.com.br` (quando tiver o domínio).
-   - Enquanto não tiver domínio, use o endereço da Vercel, por exemplo
-     `https://kuramizu-gestao-estoque-kura-mizu.vercel.app`.
-3. **Redirect URLs:** adicione, uma por linha:
-   - `http://localhost:3000/redefinir-senha`
-   - `https://<endereço-da-vercel>/redefinir-senha`
-   - `https://app.seudominio.com.br/redefinir-senha` (quando existir)
+   - Enquanto não tiver domínio, use o endereço da Vercel: `https://sl-system-kuramizu.vercel.app`.
+3. **Redirect URLs:** o link de "esqueci a senha" volta para `/auth/callback`. Adicione, uma por
+   linha:
+   - `http://localhost:3000/auth/callback`
+   - `https://sl-system-kuramizu.vercel.app/auth/callback`
+   - `https://*-kura-mizu.vercel.app/auth/callback` (prévias da Vercel; só no projeto de desenvolvimento)
+   - `https://app.seudominio.com.br/auth/callback` (quando existir)
 
-**Como saber que deu certo:** os três endereços aparecem na lista de *Redirect URLs*.
+**Como saber que deu certo:** os endereços aparecem na lista de *Redirect URLs* e o e-mail de
+recuperação leva para a tela "Nova senha".
 
 ### 2.5 E-mail (Resend)
 
@@ -110,7 +118,7 @@ Sem isso, o Supabase envia e-mails pelo servidor padrão dele, que tem limite ba
    - **Password:** a chave de API do Resend
    - **Sender email:** um endereço do domínio verificado no Resend, por exemplo
      `nao-responda@seudominio.com.br`
-   - **Sender name:** `Gestão de Estoque`
+   - **Sender name:** `SL System`
 3. Salve.
 
 ### 2.6 Resend: o que você precisa fazer lá
@@ -178,9 +186,9 @@ O CLI lista as migrations pendentes e pede confirmação. Confirme.
 **Como saber que deu certo:** no final aparece algo como "Finished supabase db push". Depois, no
 painel, **Table Editor** mostra as tabelas (`estabelecimento`, `usuario`, `produto`, etc.).
 
-> **Atenção:** este banco ainda não foi testado num Supabase real. Os testes rodaram num Postgres
-> embarcado que imita o Supabase. Se o `db push` der erro, **copie a mensagem inteira** e me envie.
-> Não tente corrigir sozinho: pode ser só um detalhe de versão.
+> **Situação em dezembro de 2026:** as quatro migrations já estão aplicadas no `kuramizu-dev` e
+> funcionam lá. O `kuramizu-prod` ainda está vazio. Se o `db push` der erro, **copie a mensagem
+> inteira** e envie para quem desenvolve; não tente corrigir sozinho.
 
 ### 4.3 Conferir se as regras estão ativas
 
@@ -197,17 +205,21 @@ order by tablename;
 
 Se alguma tabela aparecer com `false`, pare e me avise.
 
-### 4.4 Repetir em demonstração e produção
+### 4.4 Repetir na produção
 
-Faça o mesmo `link` + `db push` nos outros dois projetos. Use o Project ref de cada um.
-A produção só deve receber migrations depois que o desenvolvimento estiver validado.
+Faça o mesmo `link` + `db push` no `kuramizu-prod`. A produção só recebe migrations depois que o
+desenvolvimento estiver validado. **Não rode `app.semear_demonstracao` na produção**: a padaria
+fictícia vive só no desenvolvimento.
 
 ---
 
 ## 5. Criar o primeiro cliente e o primeiro gestor
 
-Hoje o sistema ainda não tem tela de cadastro (ela entra na Etapa 2). Até lá, o primeiro cliente é
-criado à mão, no **SQL Editor** do projeto. Faça isso no projeto **desenvolvimento** para testar.
+**Caminho normal:** entre com a conta de suporte (seção 6), abra `/suporte` e use **Novo
+cliente**. A tela cria o estabelecimento e o login do gestor, e mostra uma senha provisória uma
+única vez. Depois disso, o próprio gestor cria os acessos da equipe na tela **Usuários**.
+
+**Caminho manual** (só se a tela de suporte não estiver disponível), no **SQL Editor**:
 
 ### 5.1 Criar o usuário de login
 
@@ -262,27 +274,34 @@ values ('<UID do suporte>', 'Seu nome');
 
 **Como saber que deu certo:** a linha aparece em `select * from public.suporte_plataforma;`.
 
-**Ainda não funciona no sistema:** o acesso de suporte só fica completo na Etapa 2, quando o
-cadastro do segundo fator for feito pelo próprio sistema. Até lá, a conta existe no banco mas não
-tem tela.
+**Primeiro acesso:** entre no sistema com esse e-mail. Você cai em `/suporte`, que pede para
+cadastrar o app autenticador (Google Authenticator, Authy ou 1Password): leia o QR code e digite o
+código de 6 dígitos. Nos acessos seguintes, a tela só pede o código. Com o segundo fator validado,
+você vê a lista de clientes e pode abrir uma sessão de suporte, que fica registrada e aparece para
+o gestor do cliente na tela **Usuários**. O suporte nunca aprova pedidos.
 
 ---
 
 ## 7. Ligar o sistema na Vercel
 
-Quando o projeto de **produção** estiver pronto:
+O projeto na Vercel se chama **`sl-system`** e responde em `https://sl-system-kuramizu.vercel.app`
+(o nome `sl-system.vercel.app` já pertence a outra conta da Vercel). As variáveis ficam em
+**Settings → Environment Variables**:
 
-1. Na Vercel, abra o projeto `kuramizu-gestao-estoque`.
-2. **Settings → Environment Variables.** Crie estas variáveis:
-
-| Nome | Valor | Ambientes |
+| Nome | Production (`kuramizu-prod`) | Preview (`kuramizu-dev`) |
 |---|---|---|
-| `NEXT_PUBLIC_SUPABASE_URL` | Project URL | Production, Preview |
-| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Publishable key | Production, Preview |
-| `SUPABASE_SECRET_KEY` | Secret key | Production, Preview |
-| `RESEND_API_KEY` | Chave do Resend | Production, Preview |
-| `EMAIL_REMETENTE` | `Gestão de Estoque <nao-responda@seudominio.com.br>` | Production, Preview |
-| `NEXT_PUBLIC_APP_URL` | Endereço público do sistema | Production, Preview |
+| `NEXT_PUBLIC_SUPABASE_URL` | configurada | configurada |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | configurada | configurada |
+| `SUPABASE_SECRET_KEY` (Sensitive) | configurada | configurada |
+| `RESEND_API_KEY` (Sensitive) | configurada | configurada |
+| `EMAIL_REMETENTE` | **falta**: `SL System <nao-responda@seudominio.com.br>`, com domínio verificado no Resend | **falta** |
+| `NEXT_PUBLIC_APP_URL` | `https://sl-system-kuramizu.vercel.app` | não precisa: o sistema usa o endereço da própria prévia |
+
+Sem `EMAIL_REMETENTE`, o botão "Enviar por e-mail" da cotação avisa que o e-mail não está
+configurado; link e WhatsApp continuam funcionando.
+
+> **Antes do primeiro deploy de produção**, aplique as migrations no `kuramizu-prod` (seção 4.4).
+> Sem elas, a produção abre a tela de login mas nenhum acesso funciona.
 
 **Marque a variável `SUPABASE_SECRET_KEY` como *Sensitive*** (opção que aparece ao criar), para que
 ela não possa ser lida depois no painel.
@@ -290,12 +309,12 @@ ela não possa ser lida depois no painel.
 3. Depois de salvar, faça um **novo deploy** (Deployments → ⋯ → Redeploy). Variáveis só valem
    para deploys criados depois delas.
 
-**Como saber que deu certo:** abrir o endereço da Vercel mostra a tela de login (ainda com
-conteúdo provisório), e a página `/financeiro` redireciona para `/login` em vez de mostrar erro.
+**Como saber que deu certo:** abrir o endereço da Vercel mostra a tela de login do SL System, e a
+página `/financeiro` redireciona para `/login` em vez de mostrar erro.
 
-> **Preview e produção:** as prévias (cada pull request) usam as mesmas variáveis. Por isso, em
-> *Preview* aponte para o projeto **desenvolvimento**, não para o de produção. Se preferir
-> separar, crie a variável só para *Production*.
+> **Preview e produção:** as prévias (cada branch ou pull request) usam o projeto
+> **desenvolvimento**, com a padaria de demonstração. As prévias pedem login na Vercel para abrir;
+> para mostrar a um cliente, use a produção ou gere um link de compartilhamento na Vercel.
 
 ---
 

@@ -2,13 +2,14 @@ import "server-only";
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
 import { exigirEnvSupabase } from "@/lib/env";
+import type { Database } from "./database.types";
 
 /** Cliente do servidor com a sessão do usuário. Respeita a RLS. */
 export async function criarClienteServidor() {
   const { url, chave } = exigirEnvSupabase();
   const cookieStore = await cookies();
 
-  return createServerClient(url, chave, {
+  return createServerClient<Database>(url, chave, {
     cookies: {
       getAll: () => cookieStore.getAll(),
       setAll(lista) {

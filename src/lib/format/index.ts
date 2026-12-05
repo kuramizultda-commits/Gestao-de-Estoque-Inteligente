@@ -9,6 +9,13 @@ const dataHora = new Intl.DateTimeFormat("pt-BR", {
 });
 
 export const formatarMoeda = (valor: number) => moeda.format(valor);
-export const formatarQuantidade = (valor: number, unidade: string) => `${quantidade.format(valor)} ${unidade}`;
+/** Unidades por extenso vão para o plural (4 dúzias, 2 latas); abreviações (kg, un, cx) não mudam. */
+export function unidadeNoPlural(valor: number, unidade: string) {
+  const palavra = /^[a-záéíóúâêôãõç]{4,}$/i.test(unidade) && /[aeo]$/i.test(unidade);
+  return palavra && Math.abs(valor) !== 1 ? `${unidade}s` : unidade;
+}
+
+export const formatarQuantidade = (valor: number, unidade: string) =>
+  `${quantidade.format(valor)} ${unidadeNoPlural(valor, unidade)}`;
 export const formatarData = (valor: string | Date) => data.format(new Date(valor));
 export const formatarDataHora = (valor: string | Date) => dataHora.format(new Date(valor));
